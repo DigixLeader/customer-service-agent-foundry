@@ -1,0 +1,35 @@
+{
+  "type": "function",
+  "function": {
+    "name": "generate_claude_triage",
+    "description": "Analiza un mensaje de soporte al cliente usando Claude y devuelve un resumen, sentimiento, categoría sugerida y un borrador de respuesta. Debe usarse para cualquier consulta de soporte entrante.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "customer_message": {
+          "type": "string",
+          "description": "Texto literal del mensaje del cliente, sin editar."
+        },
+        "origin": {
+          "type": "string",
+          "description": "Canal de origen de la consulta (chat, email, web_form, etc.). Usar \"unknown\" si no se conoce.",
+          "default": "unknown"
+        }
+      },
+      "required": ["customer_message"]
+    }
+  },
+  "returns": {
+    "type": "object",
+    "properties": {
+      "summary": { "type": "string" },
+      "sentiment": {
+        "type": "string",
+        "enum": ["positive", "neutral", "negative", "urgent"]
+      },
+      "suggested_category": { "type": "string" },
+      "draft_reply": { "type": "string" }
+    },
+    "required": ["summary", "sentiment", "suggested_category", "draft_reply"]
+  }
+}
